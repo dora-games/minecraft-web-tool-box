@@ -267,7 +267,7 @@ body.menu{overflow:hidden}
 #menu{transition:transform .38s var(--ease),visibility .38s,box-shadow .38s}
 #menuscrim{transition:opacity .3s,visibility .3s}
 body.menu #menu .tb{animation:slide .4s var(--ease) backwards}
-body.menu .tb:nth-child(2){animation-delay:.03s}body.menu .tb:nth-child(3){animation-delay:.06s}body.menu .tb:nth-child(4){animation-delay:.09s}body.menu .tb:nth-child(5){animation-delay:.12s}body.menu .tb:nth-child(6){animation-delay:.15s}body.menu .tb:nth-child(7){animation-delay:.18s}
+body.menu .tb:nth-child(2){animation-delay:.03s}body.menu .tb:nth-child(3){animation-delay:.06s}body.menu .tb:nth-child(4){animation-delay:.09s}body.menu .tb:nth-child(5){animation-delay:.12s}body.menu .tb:nth-child(6){animation-delay:.15s}body.menu .tb:nth-child(7){animation-delay:.18s}body.menu .tb:nth-child(8){animation-delay:.21s}
 button,.seg label>span,.en,.step,.lc{transition:transform .16s var(--ease),background-color .2s,border-color .2s,color .2s,opacity .2s}
 button:active,.seg label:not(.off):active>span{transform:scale(.94)}
 .en:active,.step:active,.lc:active{transform:scale(.98)}
@@ -402,6 +402,7 @@ button:active,.seg label:not(.off):active>span{transform:scale(.97)}
 
 <!-- 4. 座標メモ -->
 <section class="tab wrap" id="tab-memo">
+  <div class="card"><div class="ct"><span>クラウド同期</span><button class="btn" id="fbbtn" disabled>Googleでログイン</button></div><div class="sub" id="fbst" role="status">接続中…</div></div>
   <input class="search" id="q" type="search" placeholder="名前・メモで検索">
   <div class="chips" id="chips"></div>
   <div id="list"></div>
@@ -457,6 +458,22 @@ button:active,.seg label:not(.off):active>span{transform:scale(.97)}
 </section>
 
 <div id="menuscrim"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="eye" viewBox="2 2 13 13" shape-rendering="crispEdges"><rect x="7" y="2" width="1" height="1" fill="#306263"/><rect x="8" y="2" width="2" height="1" fill="#1e4734"/><rect x="5" y="3" width="2" height="1" fill="#306263"/><rect x="7" y="3" width="3" height="1" fill="#4d8184"/><rect x="10" y="3" width="2" height="1" fill="#1e4734"/><rect x="4" y="4" width="1" height="1" fill="#306263"/><rect x="5" y="4" width="1" height="1" fill="#4d8184"/><rect x="6" y="4" width="5" height="1" fill="#64997c"/><rect x="11" y="4" width="1" height="1" fill="#306263"/><rect x="12" y="4" width="1" height="1" fill="#1e4734"/><rect x="3" y="5" width="1" height="1" fill="#1e4734"/><rect x="4" y="5" width="1" height="1" fill="#4d8184"/><rect x="5" y="5" width="1" height="1" fill="#64997c"/><rect x="6" y="5" width="1" height="1" fill="#c9f9da"/><rect x="7" y="5" width="1" height="1" fill="#b3e159"/><rect x="8" y="5" width="1" height="1" fill="#86c159"/><rect x="9" y="5" width="1" height="1" fill="#70aa48"/><rect x="10" y="5" width="2" height="1" fill="#64997c"/><rect x="12" y="5" width="1" height="1" fill="#306263"/><rect x="13" y="5" width="1" height="1" fill="#1e4734"/><rect x="3" y="6" width="1" height="1" fill="#1e4734"/><rect x="4" y="6" width="1" height="1" fill="#64997c"/><rect x="5" y="6" width="1" height="1" fill="#c9f9da"/><rect x="6" y="6" width="1" height="1" fill="#b3e159"/><rect x="7" y="6" width="1" height="1" fill="#95cf6a"/><rect x="8" y="6" width="1" height="1" fill="#1e4734"/><rect x="9" y="6" width="1" height="1" fill="#568f42"/><rect x="10" y="6" width="1" height="1" fill="#70aa48"/><rect x="11" y="6" width="2" height="1" fill="#64997c"/><rect x="13" y="6" width="1" height="1" fill="#102b30"/><rect x="2" y="7" width="1" height="1" fill="#1e4734"/><rect x="3" y="7" width="1" height="1" fill="#306263"/><rect x="4" y="7" width="1" height="1" fill="#64997c"/><rect x="5" y="7" width="1" height="1" fill="#b3e159"/><rect x="6" y="7" width="1" height="1" fill="#95cf6a"/><rect x="7" y="7" width="1" height="1" fill="#1e4734"/><rect x="8" y="7" width="1" height="1" fill="#1b2a10"/><rect x="9" y="7" width="1" height="1" fill="#1e4734"/><rect x="10" y="7" width="1" height="1" fill="#568f42"/><rect x="11" y="7" width="1" height="1" fill="#70aa48"/><rect x="12" y="7" width="1" height="1" fill="#64997c"/><rect x="13" y="7" width="1" height="1" fill="#306263"/><rect x="14" y="7" width="1" height="1" fill="#102b30"/><rect x="2" y="8" width="1" height="1" fill="#1e4734"/><rect x="3" y="8" width="1" height="1" fill="#306263"/><rect x="4" y="8" width="2" height="1" fill="#70aa48"/><rect x="6" y="8" width="1" height="1" fill="#86c159"/><rect x="7" y="8" width="1" height="1" fill="#1e4734"/><rect x="8" y="8" width="1" height="1" fill="#1b2a10"/><rect x="9" y="8" width="1" height="1" fill="#1e4734"/><rect x="10" y="8" width="1" height="1" fill="#568f42"/><rect x="11" y="8" width="1" height="1" fill="#70aa48"/><rect x="12" y="8" width="1" height="1" fill="#64997c"/><rect x="13" y="8" width="1" height="1" fill="#306263"/><rect x="14" y="8" width="1" height="1" fill="#102b30"/><rect x="2" y="9" width="1" height="1" fill="#1e4734"/><rect x="3" y="9" width="1" height="1" fill="#306263"/><rect x="4" y="9" width="1" height="1" fill="#64997c"/><rect x="5" y="9" width="1" height="1" fill="#70aa48"/><rect x="6" y="9" width="1" height="1" fill="#568f42"/><rect x="7" y="9" width="1" height="1" fill="#1e4734"/><rect x="8" y="9" width="1" height="1" fill="#1b2a10"/><rect x="9" y="9" width="1" height="1" fill="#1e4734"/><rect x="10" y="9" width="1" height="1" fill="#86c159"/><rect x="11" y="9" width="2" height="1" fill="#70aa48"/><rect x="13" y="9" width="1" height="1" fill="#306263"/><rect x="14" y="9" width="1" height="1" fill="#102b30"/><rect x="3" y="10" width="1" height="1" fill="#1e4734"/><rect x="4" y="10" width="1" height="1" fill="#4d8184"/><rect x="5" y="10" width="1" height="1" fill="#64997c"/><rect x="6" y="10" width="1" height="1" fill="#70aa48"/><rect x="7" y="10" width="1" height="1" fill="#86c159"/><rect x="8" y="10" width="1" height="1" fill="#1e4734"/><rect x="9" y="10" width="1" height="1" fill="#95cf6a"/><rect x="10" y="10" width="1" height="1" fill="#70aa48"/><rect x="11" y="10" width="1" height="1" fill="#4d8184"/><rect x="12" y="10" width="1" height="1" fill="#64997c"/><rect x="13" y="10" width="1" height="1" fill="#102b30"/><rect x="3" y="11" width="1" height="1" fill="#1e4734"/><rect x="4" y="11" width="1" height="1" fill="#306263"/><rect x="5" y="11" width="1" height="1" fill="#4d8184"/><rect x="6" y="11" width="1" height="1" fill="#64997c"/><rect x="7" y="11" width="1" height="1" fill="#70aa48"/><rect x="8" y="11" width="1" height="1" fill="#568f42"/><rect x="9" y="11" width="1" height="1" fill="#70aa48"/><rect x="10" y="11" width="1" height="1" fill="#4d8184"/><rect x="11" y="11" width="1" height="1" fill="#70aa48"/><rect x="12" y="11" width="1" height="1" fill="#306263"/><rect x="13" y="11" width="1" height="1" fill="#102b30"/><rect x="4" y="12" width="1" height="1" fill="#102b30"/><rect x="5" y="12" width="1" height="1" fill="#306263"/><rect x="6" y="12" width="4" height="1" fill="#4d8184"/><rect x="10" y="12" width="1" height="1" fill="#64997c"/><rect x="11" y="12" width="1" height="1" fill="#306263"/><rect x="12" y="12" width="1" height="1" fill="#102b30"/><rect x="5" y="13" width="2" height="1" fill="#102b30"/><rect x="7" y="13" width="3" height="1" fill="#306263"/><rect x="10" y="13" width="2" height="1" fill="#102b30"/><rect x="7" y="14" width="3" height="1" fill="#102b30"/></symbol></svg>
+<section class="tab wrap" id="tab-sh">
+  <p class="note" style="margin-top:0">F3は不要です。ワールド設定の「座標を表示」をオンにして、エンダーアイを投げた場所と、飛んだ方向へまっすぐ歩いた先の座標を入力します。100ブロックほど歩くと精度が上がります。</p>
+  <div class="card ow"><div class="ct">1回目の投てき</div>
+    <div class="sub">投げた地点</div><div class="two"><div class="f"><label for="sx1">X1</label><input id="sx1" class="shi" type="number" step="any"></div><div class="f"><label for="sz1">Z1</label><input id="sz1" class="shi" type="number" step="any"></div></div>
+    <div class="sub">飛んだ方向に歩いた地点</div><div class="two"><div class="f"><label for="sx2">X2</label><input id="sx2" class="shi" type="number" step="any"></div><div class="f"><label for="sz2">Z2</label><input id="sz2" class="shi" type="number" step="any"></div></div>
+  </div>
+  <div class="card ow"><div class="ct">2回目の投てき（横に200ブロック以上ずれる）</div>
+    <div class="sub">投げた地点</div><div class="two"><div class="f"><label for="sx3">X3</label><input id="sx3" class="shi" type="number" step="any"></div><div class="f"><label for="sz3">Z3</label><input id="sz3" class="shi" type="number" step="any"></div></div>
+    <div class="sub">飛んだ方向に歩いた地点</div><div class="two"><div class="f"><label for="sx4">X4</label><input id="sx4" class="shi" type="number" step="any"></div><div class="f"><label for="sz4">Z4</label><input id="sz4" class="shi" type="number" step="any"></div></div>
+  </div>
+  <div class="warn" id="shwarn" role="alert" hidden></div>
+  <div class="card res" aria-live="polite"><div class="ct">エンド要塞の推定座標</div><div class="big" id="shpos">―</div><div class="sub" id="shinfo">8つの値を入力すると自動で計算します</div></div>
+  <div class="bar"><button class="btn" id="shcopy" disabled>座標をコピー</button><button class="btn p" id="shsave" disabled>座標メモに保存</button></div>
+  <div class="bar"><button class="btn" id="shclr">入力をクリア</button></div>
+</section>
 <nav id="menu" aria-label="ツール一覧"><div class="mh">Minecraft Web Tool Box</div><div class="tabs" id="tabs">
   <button class="tb" data-tab="nether"><svg class="ic"><use href="#nether"/></svg>ネザー座標</button>
   <button class="tb" data-tab="time"><span class="clk" id="navclk"></span>移動時間</button>
@@ -465,6 +482,7 @@ button:active,.seg label:not(.off):active>span{transform:scale(.97)}
   <button class="tb" data-tab="ench"><svg class="ic"><use href="#book"/></svg>エンチャント</button>
   <button class="tb" data-tab="potion"><svg class="ic"><use href="#p-heal"/></svg>ポーション</button>
   <button class="tb" data-tab="lib"><svg class="ic"><use href="#emerald"/></svg>司書ガチャ</button>
+<button class="tb" data-tab="sh"><svg class="ic"><use href="#eye"/></svg>三角測量</button>
 </div></nav>
 
 <div class="scrim" id="scrim"></div>
@@ -533,7 +551,7 @@ function copy(t){
 }
 
 /* ---------- tabs ---------- */
-const TITLES={nether:'ネザー座標変換',time:'移動時間の目安',mat:'資材・収納換算',memo:'座標メモ',ench:'エンチャント・金床ナビ',potion:'ポーション醸造ガイド',lib:'司書ガチャ'};
+const TITLES={nether:'ネザー座標変換',time:'移動時間の目安',mat:'資材・収納換算',memo:'座標メモ',ench:'エンチャント・金床ナビ',potion:'ポーション醸造ガイド',lib:'司書ガチャ',sh:'三角測量'};
 function go(t){
   if(!TITLES[t])t='nether';
   $$('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+t));
@@ -627,7 +645,7 @@ function render(){
   $('#list').live=list.length?list.map(s=>`
   <article class="spot" data-d="${s.dim}" data-id="${esc(s.id)}">
     <div class="row"><div class="name">${esc(s.name)}</div><div class="tag">${s.dim==='o'?'<svg class="ic"><use href="#grass"/></svg>':s.dim==='n'?'<svg class="ic"><use href="#nether"/></svg>':''}${DIM[s.dim]}</div></div>
-    <div class="xyz">${s.x}, ${s.y}, ${s.z}</div>
+    <div class="xyz">${s.x}, ${s.ay?'~':s.y}, ${s.z}</div>
     ${conv(s)?`<div class="sub">${conv(s)}</div>`:''}
     ${s.memo?`<div class="memo">${esc(s.memo)}</div>`:''}
     <div class="acts"><button class="btn p" data-a="tp">/tp をコピー</button><button class="btn" data-a="ed">編集</button><button class="btn d" data-a="rm">削除</button></div>
@@ -636,7 +654,7 @@ function render(){
 $('#list').onclick=e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const s=spots.find(x=>x.id===b.closest('.spot').dataset.id);if(!s)return;
-  if(b.dataset.a==='tp')copy(`/tp @s ${s.x} ${s.y} ${s.z}`);
+  if(b.dataset.a==='tp')copy(`/tp @s ${s.x} ${s.ay?'~':s.y} ${s.z}`);
   if(b.dataset.a==='ed')openEdit(s);
   if(b.dataset.a==='rm'&&confirm(`「${s.name}」を削除しますか？`)){spots=spots.filter(x=>x.id!==s.id);store.set('cc_spots',spots);render()}
 };
@@ -909,7 +927,113 @@ $('#llist').oninput=e=>{
 
 /* ---------- init ---------- */
 ['#clk','#navclk'].forEach(q=>{$(q).innerHTML='<svg viewBox="0 0 16 16" class="ic">'+Array.from({length:16},(_,i)=>`<use href="#clk${i}" style="animation-delay:${(i*0.2).toFixed(1)}s"/>`).join('')+'</svg>'});
+/* ---------- 8. stronghold ---------- */
+const SHIDS=[1,2,3,4].flatMap(i=>['sx'+i,'sz'+i]);
+let shRes=null;
+function shSolve(v){
+  const [x1,z1,x2,z2,x3,z3,x4,z4]=v,ax=x2-x1,az=z2-z1,bx=x4-x3,bz=z4-z3,a=Math.hypot(ax,az),b=Math.hypot(bx,bz);
+  if(!a||!b)return{err:'投げた地点と歩いた地点が同じです。飛んだ方向へ歩いた座標を入力してください。'};
+  const cr=ax*bz-az*bx,sin=Math.abs(cr)/(a*b);
+  if(sin<0.0175)return{err:'2本の線がほぼ平行です。もっと横にずれて、2回目を投げ直してください。'};
+  const t=((x3-x1)*bz-(z3-z1)*bx)/cr,u=((x3-x1)*az-(z3-z1)*ax)/cr;
+  if(t<0||u<0)return{err:'2本の線が飛んだ方向の先で交わりません。座標の順番と符号（マイナス）を確認してください。'};
+  const x=x1+t*ax,z=z1+t*az;
+  /* 歩いた先が横に約0.7ブロックずれると仮定した誤差の目安 */
+  const e=Math.hypot(t*a*0.7/a,u*b*0.7/b)/sin;
+  return{x:Math.round(x),z:Math.round(z),dist:Math.round(t*a),e:Math.ceil(e),sin,walk:Math.min(a,b)};
+}
+function shCalc(){
+  const raw=SHIDS.map(i=>$('#'+i).value),v=raw.map(num);store.set('tb_sh',raw);
+  const r=v.includes(null)?null:shSolve(v),w=[];
+  shRes=r&&!r.err?r:null;
+  if(r?.err)w.push(r.err);
+  if(shRes){
+    if(r.sin<0.087||r.e>150)w.push('平行に近いため誤差が大きいです。横に大きくずれて投げ直してください。');
+    if(r.walk<30)w.push('歩いた距離が短く、誤差が出やすいです。');
+    const dx=r.x-v[0],dz=r.z-v[1],deg=(Math.atan2(dx,-dz)*180/Math.PI+360)%360;
+    const dir=['北','北東','東','南東','南','南西','西','北西'][Math.round(deg/45)%8];
+    $('#shpos').textContent=`X ${r.x} / Z ${r.z}`;
+    $('#shinfo').textContent=`1回目の地点から${dir}へ約${fmt(r.dist)}ブロック（誤差の目安 ±${fmt(r.e)}）`;
+  }else{
+    $('#shpos').textContent='―';
+    $('#shinfo').textContent=r?'計算できません':'8つの値を入力すると自動で計算します';
+  }
+  $('#shpos').style.fontSize=shRes?'30px':'';
+  $('#shwarn').hidden=!w.length;$('#shwarn').textContent=w.join(' ');
+  $('#shcopy').disabled=$('#shsave').disabled=!shRes;
+}
+{const saved=store.get('tb_sh',[]);SHIDS.forEach((id,i)=>{$('#'+id).value=saved[i]??'';$('#'+id).addEventListener('input',shCalc)})}
+$('#shcopy').onclick=()=>shRes&&copy(`${shRes.x} ${shRes.z}`);
+$('#shsave').onclick=()=>{
+  if(!shRes)return;
+  if(spots.some(s=>s.name==='エンド要塞'&&s.x===shRes.x&&s.z===shRes.z))return toast('すでに保存されています');
+  put({id:'s'+Date.now().toString(36),name:'エンド要塞',x:shRes.x,y:64,z:shRes.z,ay:1,dim:'o',memo:`エンダーアイで推定（誤差の目安 ±${shRes.e}）。高さは未測定`,t:Date.now()});
+  render();toast('座標メモに保存しました');
+};
+$('#shclr').onclick=()=>{SHIDS.forEach(i=>$('#'+i).value='');shCalc()};
+shCalc();
+
 calcTime();calcMat();render();enRender();poRender();libRender();go(store.get('tb_tab','nether'));
+
+/* ---------- firebase sync ---------- */
+const FIREBASE_CONFIG={apiKey:"AIzaSyCX6TNiHIQjFJizpC-yrDGlzaTGMWr_fXE",authDomain:"minecraft-web-tool-box.firebaseapp.com",projectId:"minecraft-web-tool-box",storageBucket:"minecraft-web-tool-box.firebasestorage.app",messagingSenderId:"315388108638",appId:"1:315388108638:web:f06cdd1fe0d9d28afa79cf"};
+const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort()):v);
+function fbMerge(a,b){
+  const del={...a.del};for(const[k,t]of Object.entries(b.del||{}))del[k]=Math.max(t,del[k]||0);
+  const m=new Map();for(const s of[...(a.spots||[]),...(b.spots||[])])if(!m.has(s.id)||m.get(s.id).t<s.t)m.set(s.id,s);
+  const spots=[...m.values()].filter(s=>!(del[s.id]>=s.t)).sort((x,y)=>x.id<y.id?-1:1);
+  const at=a.libT||0,bt=b.libT||0;
+  const lib=at&&at>=bt?a.lib:bt&&at?b.lib:{...a.lib,...b.lib};
+  return{spots,del,lib:lib||{},libT:Math.max(at,bt)};
+}
+const rawSet=store.set;
+const fbLocal=()=>({spots,del:store.get('tb_del',{}),lib,libT:store.get('tb_libT',0)});
+let fbPush=()=>{};
+store.set=(k,v)=>{
+  if(k==='cc_spots'){
+    const del=store.get('tb_del',{}),old=store.get('cc_spots',[]),now=Date.now(),ids=new Set(v.map(s=>s.id));
+    old.forEach(s=>{if(!ids.has(s.id))del[s.id]=now});
+    v.forEach(s=>{if(del[s.id]){s.t=now;delete del[s.id]}});
+    rawSet('tb_del',del);
+  }
+  if(k==='tb_lib')rawSet('tb_libT',Date.now());
+  rawSet(k,v);
+  if(k==='cc_spots'||k==='tb_lib')fbPush();
+};
+async function fbInit(){
+  if(!FIREBASE_CONFIG)return;
+  const st=t=>$('#fbst').textContent=t,btn=$('#fbbtn');
+  try{
+    const url=n=>`https://www.gstatic.com/firebasejs/13.5.1/firebase-${n}.js`;
+    const[A,U,F]=await Promise.all(['app','auth','firestore'].map(n=>import(url(n))));
+    const app=A.initializeApp(FIREBASE_CONFIG),auth=U.getAuth(app),db=F.getFirestore(app);
+    let off=null;
+    btn.disabled=false;
+    btn.onclick=()=>(auth.currentUser?U.signOut(auth):U.signInWithPopup(auth,new U.GoogleAuthProvider())).catch(e=>st('ログインできませんでした（'+e.code+'）'));
+    U.onAuthStateChanged(auth,user=>{
+      off?.();off=null;fbPush=()=>{};
+      btn.textContent=user?'ログアウト':'Googleでログイン';
+      if(!user)return st('ログインすると座標メモと司書ガチャを同期します');
+      st('同期中…');
+      const ref=F.doc(db,'users',user.uid);let remote={};
+      const fail=e=>st('同期できませんでした（'+e.code+'）');
+      const send=d=>{if(canon(d)!==canon(remote))F.setDoc(ref,JSON.parse(JSON.stringify(d))).catch(fail)};
+      off=F.onSnapshot(ref,snap=>{
+        remote=snap.data()||{};
+        const cur=fbLocal(),m=fbMerge(cur,remote);
+        if(canon(m)!==canon(fbMerge(cur,{}))){
+          spots=m.spots;lib=m.lib;
+          rawSet('cc_spots',spots);rawSet('tb_del',m.del);rawSet('tb_lib',lib);rawSet('tb_libT',m.libT);
+          render();libRender();
+        }
+        fbPush=()=>send(fbMerge(fbLocal(),remote));
+        send(m);
+        st((user.displayName||'ログイン中')+' と同期しています');
+      },fail);
+    });
+  }catch{st('Firebaseを読み込めません。通信と公開先を確認してください')}
+}
+fbInit();
 
 /* motion: カードの出現はここ1か所で管理（新しいカードは CARD に追加） */
 {const CARD='.card,.spot,.lc,.step',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;

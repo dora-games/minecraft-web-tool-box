@@ -388,6 +388,7 @@ img{pointer-events:none;-webkit-touch-callout:none;-webkit-user-select:none;user
 #igrid .ib .ic{width:40px;height:40px}
 #igrid .ib.on{background:#dcefe3;border-color:var(--acc);color:var(--acc-d);font-weight:700}
 @media (max-width:340px){#igrid .ib{font-size:9.5px}#igrid .ib .ic{width:34px;height:34px}}
+#cglist{max-height:320px;overflow:auto;margin-top:8px}#cglist .btn{margin-top:4px;font-family:inherit}#cglist .btn[hidden]{display:none}#cgcard>*+*,#cgai>*+*,#cgout>*+*{margin-top:8px}#cgai[hidden],#cgask[hidden],#cgbar[hidden]{display:none}#cgbar{width:100%;accent-color:var(--acc)}#cgin{resize:vertical;display:block}.cgcmd{display:block;width:100%;text-align:left;font-family:monospace;overflow-wrap:anywhere}#cggo:disabled{opacity:.4}
 </style>
 </head>
 <body>
@@ -398,7 +399,14 @@ img{pointer-events:none;-webkit-touch-callout:none;-webkit-user-select:none;user
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="home" viewBox="0 0 24 24"><path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z" fill="#2e8b57"/></symbol></svg>
 <section class="tab wrap" id="tab-home">
   <div class="card" id="accard"><div class="ct"><span>アカウント</span><button class="btn p" id="fbbtn" disabled>Googleでログイン</button></div><div class="sub" id="fbst" role="status">接続中…</div></div>
-  <div class="card hai"><div class="ct"><span>AIアシスタント</span><span class="tbadge">準備中</span></div><div class="sub">マイクラの質問ができる機能を追加予定です。</div></div>
+  <div class="card" id="cgcard"><div class="ct"><span>コマンド生成</span><span class="tbadge">統合版</span></div>
+    <div class="seg"><label><input type="radio" name="cgm" value="l" checked>軽量モード</label><label><input type="radio" name="cgm" value="t">思考モード<small>ブラウザ内AI</small></label></div>
+    <div id="cgai" hidden><select class="search" id="cgmodel" aria-label="AIモデル"><option value="0.5">Qwen2.5 0.5B（軽い）</option><option value="1.5">Qwen2.5 1.5B（精度重視）</option></select>
+      <div id="cgask"><div class="sub">AIモデル（<span id="cgsize"></span>）をダウンロードしますか？Wi-Fi推奨です。2回目以降は保存したデータを使います。</div><div class="bar"><button class="btn" id="cgno">やめる</button><button class="btn p" id="cgdl">ダウンロード</button></div></div>
+      <progress id="cgbar" max="100" value="0" hidden></progress></div>
+    <textarea class="search" id="cgin" rows="3" placeholder="例: 全員にダイヤを10個与えて"></textarea>
+    <div class="bar"><button class="btn p" id="cggo">コマンドを作る</button></div>
+    <div class="sub" id="cgst" role="status"></div><div id="cgout"></div></div>
   <div class="hm" id="hmtools"></div>
   <div class="card"><div class="ct"><span>最近の座標</span><button class="btn" data-go="memo">すべて見る</button></div><div id="hmspots"></div></div>
   <footer class="ft">
@@ -1439,6 +1447,244 @@ $$('.tab').forEach(t=>{
   new MutationObserver(check).observe(t,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','style','hidden','open']});
   check();
 });}
+</script>
+<script>
+(()=>{
+const dic=s=>s.split(' ').map(x=>x.split(':')).flatMap(([i,n])=>n.split('|').map(k=>[k,i])).sort((a,b)=>b[0].length-a[0].length);
+const ITEM=dic('diamond:ダイヤモンド|ダイヤ iron_ingot:鉄インゴット|鉄 gold_ingot:金インゴット netherite_ingot:ネザライトインゴット emerald:エメラルド coal:石炭 stick:棒 diamond_sword:ダイヤの剣|ダイヤ剣|剣 netherite_sword:ネザライトの剣 iron_sword:鉄の剣 diamond_pickaxe:ダイヤのツルハシ|ツルハシ|ピッケル netherite_pickaxe:ネザライトのツルハシ diamond_axe:ダイヤの斧|斧 bow:弓 crossbow:クロスボウ arrow:矢 trident:トライデント shield:盾 mace:メイス elytra:エリトラ firework_rocket:ロケット花火 totem_of_undying:不死のトーテム|トーテム golden_apple:金のリンゴ|金リンゴ enchanted_golden_apple:エンチャントされた金のリンゴ|エンチャ金リンゴ golden_carrot:金のニンジン bread:パン cooked_beef:ステーキ torch:松明|たいまつ crafting_table:作業台 chest:チェスト furnace:かまど bed:ベッド tnt:TNT obsidian:黒曜石 cobblestone:丸石 stone:石 dirt:土 sand:砂 glass:ガラス oak_log:オークの原木|原木|木材 diamond_block:ダイヤブロック iron_block:鉄ブロック ender_pearl:エンダーパール ender_eye:エンダーアイ water_bucket:水バケツ lava_bucket:溶岩バケツ name_tag:名札 saddle:サドル spyglass:望遠鏡 command_block:コマンドブロック barrier:バリアブロック|バリア');
+const MOB=dic('zombie:ゾンビ skeleton:スケルトン creeper:クリーパー spider:クモ|蜘蛛 enderman:エンダーマン villager_v2:村人 cow:牛|ウシ pig:豚|ブタ sheep:羊|ヒツジ chicken:ニワトリ|鶏 wolf:オオカミ|狼 cat:ネコ|猫 horse:馬|ウマ iron_golem:アイアンゴーレム ender_dragon:エンダードラゴン|エンドラ wither:ウィザー warden:ウォーデン blaze:ブレイズ ghast:ガスト witch:ウィッチ slime:スライム axolotl:ウーパールーパー bee:ハチ|蜂 fox:キツネ panda:パンダ allay:アレイ phantom:ファントム armor_stand:防具立て lightning_bolt:雷|落雷 tnt:TNT');
+const EFF=dic('speed:移動速度上昇|移動速度|スピード|足が速く|俊敏 slowness:移動速度低下|鈍化 haste:採掘速度上昇|採掘速度 strength:攻撃力上昇|攻撃力 instant_health:即時回復 jump_boost:跳躍力上昇|跳躍|ジャンプ力 regeneration:再生能力|再生 resistance:耐性 fire_resistance:火炎耐性|耐火 water_breathing:水中呼吸 invisibility:透明化|透明 blindness:盲目 night_vision:暗視 hunger:空腹 weakness:弱体化|衰弱 poison:毒 health_boost:体力増強 absorption:衝撃吸収 saturation:満腹 levitation:浮遊 slow_falling:落下速度低下|ゆっくり落下 darkness:暗闇 nausea:吐き気');
+const ENC=dic('sharpness:ダメージ増加|鋭さ smite:アンデッド特効|聖なる力 efficiency:効率強化|効率 unbreaking:耐久力|耐久 fortune:幸運 silk_touch:シルクタッチ looting:ドロップ増加 mending:修繕 protection:ダメージ軽減|防護 feather_falling:落下耐性 respiration:水中呼吸 aqua_affinity:水中採掘 depth_strider:水中歩行 frost_walker:氷渡り thorns:棘の鎧|棘 knockback:ノックバック fire_aspect:火属性 power:射撃ダメージ増加 punch:パンチ flame:フレイム infinity:無限 quick_charge:高速装填 multishot:拡散 piercing:貫通 loyalty:忠誠 riptide:激流 channeling:召雷 soul_speed:ソウルスピード swift_sneak:スニーク速度上昇');
+const MAXL={sharpness:5,smite:5,efficiency:5,power:5,unbreaking:3,fortune:3,looting:3,protection:4,feather_falling:4,respiration:3,depth_strider:3,thorns:3,quick_charge:3,riptide:3,loyalty:3,soul_speed:3,swift_sneak:3,piercing:4,knockback:2,fire_aspect:2,punch:2,frost_walker:2};
+const find=(d,s)=>d.find(([k])=>s.includes(k));
+function one(raw){
+  let s=raw.normalize('NFKC').trim();
+  const who=/全員|みんな|全プレイヤー/.test(s)?'@a':/ランダム/.test(s)?'@r':/(一番)?近くの(人|プレイヤー)/.test(s)?'@p':'@s';
+  const has=r=>r.test(s),n=(r,d)=>{const m=s.match(r);return m?+m[1]:d};
+  const off=has(/オフ|無効|しない|禁止|止め|消え/);
+  const G=[[/キープインベ|アイテムを?(落と|失)/,'keepinventory',has(/オフ|無効|落とすように/)?false:true],[/座標(の)?表示|座標を/,'showcoordinates',!off],[/昼夜|時間の?(固定|停止|経過)/,'dodaylightcycle',has(/固定|停止|止め|オフ/)?false:true],[/(モブ|クリーパー).*(破壊|地形)|地形破壊/,'mobgriefing',!off&&!has(/防/)],[/モブ.*(湧|スポーン)/,'domobspawning',!off&&!has(/ない/)],[/PVP|pvp|プレイヤー同士/,'pvp',!off],[/即時?(リスポーン|復活)/,'doimmediaterespawn',!off]];
+  for(const [r,g,v] of G)if(r.test(s))return `/gamerule ${g} ${v}`;
+  const mode=has(/クリエ/)?'creative':has(/サバイバル/)?'survival':has(/アドベンチャー/)?'adventure':has(/スペクテイター|観戦/)?'spectator':null;
+  if(mode)return `/gamemode ${mode} ${who}`;
+  const diff=has(/ピースフル/)?'peaceful':has(/イージー/)?'easy':has(/ノーマル/)?'normal':has(/ハード/)?'hard':null;
+  if(diff)return `/difficulty ${diff}`;
+  if(has(/雷雨|嵐/))return '/weather thunder';
+  if(has(/晴れ|雨を?(止|や)/))return '/weather clear';
+  if(has(/雨(に|を降)|雨$/))return '/weather rain';
+  const t=[[/朝|日の出/,'sunrise'],[/正午|真昼/,'noon'],[/夕方|日没/,'sunset'],[/真夜中|深夜/,'midnight'],[/夜に|時間.*夜|^夜/,'night'],[/昼に|時間.*昼|^昼/,'day']].find(([r])=>r.test(s));
+  if(t)return `/time set ${t[1]}`;
+  if(has(/(効果|エフェクト).*(消|解除|クリア)/))return `/effect ${who} clear`;
+  const en=find(ENC,s),ef=find(EFF,s);
+  if(en&&(has(/エンチャ|付与|つけ|付け/)&&!(ef&&has(/秒|分|効果|ポーション/)))){
+    const max=MAXL[en[1]]||1,l=Math.min(n(new RegExp(en[0]+'\\D*?(\\d+)'),max),max);
+    return `/enchant ${who} ${en[1]} ${l}`;
+  }
+  if(ef){
+    const sec=has(/無限|ずっと|永久/)?1000000:n(/(\d+)\s*分/,0)*60+n(/(\d+)\s*秒/,0)||30;
+    const lv=n(/(?:レベル|[Ll][Vv]\.?)\s*(\d+)/,n(new RegExp(ef[0]+'\\s*(\\d+)(?![\\d秒分])'),1));
+    return `/effect ${who} ${ef[1]} ${sec} ${Math.min(Math.max(lv-1,0),255)}${has(/パーティクル.*(なし|消|非表示)|粒.*(なし|消)/)?' true':''}`;
+  }
+  if(has(/経験値|レベル|XP|xp/))return `/xp ${n(/(-?\d+)/,30)}${has(/レベル/)?'L':''} ${who}`;
+  const say=s.match(/「(.+?)」/);
+  if(say)return has(/タイトル|画面/)?`/title ${who==='@s'?'@a':who} title ${say[1]}`:`/say ${say[1]}`;
+  const mob=find(MOB,s),item=find(ITEM,s);
+  if(has(/倒|殺|キル|消し|消去|削除/)){
+    if(mob)return `/kill @e[type=${mob[1]}]`;
+    if(has(/アイテム|ドロップ/)&&has(/落ち|ドロップ/))return '/kill @e[type=item]';
+    if(has(/インベ|持ち物/))return `/clear ${who}`;
+  }
+  if(has(/(インベ|持ち物).*(空|クリア)/))return `/clear ${who}`;
+  if(has(/リスポーン(地点|位置)/))return `/spawnpoint ${who} ~ ~ ~`;
+  const c=s.match(/(~?-?\d*)[ ,、]+(~?-?\d*)[ ,、]+(~-?\d*|-?\d+)/);
+  if(has(/テレポート|移動|ワープ|飛ばし|(TP|tp)/)&&c)return `/tp ${who} ${c[1]} ${c[2]} ${c[3]}`;
+  if(item&&has(/置い|設置/))return `/setblock ${c?c.slice(1).join(' '):'~ ~ ~'} ${item[1]}`;
+  if(mob&&has(/召喚|出し|出して|呼|スポーン|湧|落と/)){const k=Math.min(n(/(\d+)\s*(体|匹|頭|羽|人|回|発)/,1),10);return Array(k).fill(`/summon ${mob[1]} ~ ~ ~`).join('\n')}
+  if(item&&has(/与|くれ|ちょうだい|欲し|ほし|渡|配|ギブ|出し|もら|ください|\d+\s*(個|こ|本|枚|スタック)/)){
+    const st=n(/(\d+)\s*スタック/,0);
+    return `/give ${who} ${item[1]} ${Math.min(st?st*64:n(/(\d+)\s*(?:個|こ|本|枚)/,1),32767)}`;
+  }
+  return null;
+}
+
+// [コマンド, 説明, 言い回し(正規表現), ひな形]
+const CMD=`clearspawnpoint|リスポーン地点を解除|(リスポーン|スポーン)(地点|位置).*(消|削除|解除)|{w}
+clone|範囲をコピー|コピー|複製|クローン|{c} ~5 ~ ~5 ~10 ~
+fill|範囲を埋める|埋め|敷き詰め|範囲|{c} ~5 ~5 ~5 {b}
+place|構造物を配置|構造物を(置|配置|設置)|structure minecraft:igloo ~ ~ ~
+setblock|ブロックを置く||{c} {b}
+setworldspawn|ワールドのスポーン地点|(ワールド|初期)(の)?(スポーン|リスポーン)|{c}
+spawnpoint|リスポーン地点||{w} {c}
+spreadplayers|ランダムに散らす|散ら|バラバラ|~ ~ 5 {n:50} @a
+structure|建築を保存・読込|(建築|建物|構造).*(保存|読み?込|呼び出)|save mybuild ~ ~ ~ ~10 ~10 ~10
+damage|ダメージを与える|ダメージを(与|受)|{e} {n:5}
+effect|効果の付与・解除||{w} speed 30 0
+enchant|エンチャント||{w} sharpness 1
+event|エンティティのイベント|イベントを(起|実行)|entity @e[type=creeper] minecraft:start_exploding
+kill|倒す||{e}
+playanimation|アニメーション再生|アニメーション|@e[type=pig] animation.pig.baby_transform
+replaceitem|装備・スロットを置換|装備させ|装備して|かぶせ|スロット|entity {w} slot.armor.head 0 diamond_helmet
+ride|乗せる・降ろす|乗せ|乗り|乗る|降ろ|{w} start_riding @e[type=horse,c=1]
+summon|召喚||pig ~ ~ ~
+tag|タグ管理|タグ|{w} add vip
+aimassist|エイムアシスト|エイムアシスト|{w} set 50 50 8
+clear|持ち物を消す||{w}
+controlscheme|操作方式|操作(方式|スキーム)|{w} clear
+gamemode|ゲームモード||creative {w}
+give|アイテムを与える||{w} diamond 1
+hud|画面表示の切替|HUD|画面表示|UIを(消|非表示)|{w} hide all
+inputpermission|操作の許可・禁止|動けなく|移動を(禁止|できな)|操作を(禁止|制限)|set {w} movement disabled
+teleport|テレポート||{w} {c}
+xp|経験値||30L {w}
+camera|カメラ変更|カメラを(固定|変|自由)|{w} set minecraft:free pos ~ ~5 ~ facing {w}
+camerashake|画面を揺らす|揺ら|揺れ|地震|add {w} 1 {n:3}
+changesetting|サーバー設定変更(専用サーバー)|サーバー設定|allow-cheats true
+daylock|昼夜を固定|デイロック|true
+difficulty|難易度||normal
+gamerule|ゲームルール||showcoordinates true
+mobevent|モブイベント許可|襲撃を|パトロール|行商人の|minecraft:pillager_patrols_event false
+tickingarea|常時読み込み範囲|常時読み込|チャンクを読み込|ティッキング|add circle {c} 4 myarea
+time|時間||set day
+toggledownfall|天気を切替|天気を(切り?替|反転)|
+weather|天気||clear
+dialogue|NPCの会話を開く|NPC|ダイアログ|open @e[type=npc,c=1] {w}
+me|自分の行動を発言|/?me |{m}
+say|全体に発言||{m}
+tell|個人メッセージ|ささや|個人チャット|内緒|だけに.*(送|伝)|{p} {m}
+tellraw|JSONメッセージ|tellraw|色付きメッセージ|@a {"rawtext":[{"text":"{m}"}]}
+title|画面に大きく表示||@a title {m}
+titleraw|JSONタイトル|titleraw|@a title {"rawtext":[{"text":"{m}"}]}
+execute|実行者・位置を変えて実行|足元に|実行させ|as @a at @s run setblock ~ ~-1 ~ {b}
+function|ファンクション実行|ファンクション|my_function
+schedule|予約実行|秒後に|予約|delay add my_function {n:10}s
+scoreboard|スコアボード|スコア|objectives add money dummy
+testfor|対象を数える|何体|何人いる|いるか(確認|調)|{e}
+testforblock|ブロックを調べる|ブロックがあるか|~ ~-1 ~ {b}
+testforblocks|範囲を比較|範囲.*(比較|同じ)|~ ~ ~ ~5 ~5 ~5 ~10 ~ ~
+allowlist|許可リスト(サーバー)|許可リスト|ホワイトリスト|add {p}
+deop|権限を剥奪|(OP|オペレーター|権限).*(剥奪|外|取り消)|{p}
+kick|追い出す|キック|追い出|{p}
+list|プレイヤー一覧|(プレイヤー|参加者)(の)?一覧|誰がいる|
+op|権限を与える|(OP|オペレーター)(権限)?(を)?(与|付|あげ)|{p}
+packstack|適用中パックを表示|パック(の)?(一覧|順)|
+permission|権限設定を再読込|permissions?|reload
+reload|関数・スクリプト再読込|リロード|再読み?込|
+reloadconfig|設定ファイル再読込|設定ファイル|
+reloadpacketlimitconfig|パケット制限を再読込|パケット|
+save|セーブ制御(サーバー)|セーブを|バックアップ|hold
+sendshowstoreoffer|ストア表示(サーバー)|ストア|{w} <オファーID>
+setmaxplayers|最大人数|最大.*人|定員|{n:10}
+stop|サーバー停止|サーバー(を)?(停止|止め|閉じ)|
+transfer|別サーバーへ移動|別のサーバー|サーバー移動|{w} example.com 19132
+wsserver|WebSocket接続|websocket|ウェブソケット|ws://localhost:19131
+gametest|GameTest(実験機能)|ゲームテスト|runset
+script|スクリプトのデバッグ|スクリプト(の)?デバッグ|debugger listen 19144
+scriptevent|スクリプトへ通知|scriptevent|スクリプトイベント|my:event {m}
+fog|霧の設定|霧|フォグ|{w} push minecraft:fog_hell myfog
+music|BGM操作|BGM|音楽|曲を|play record.pigstep
+particle|パーティクル|パーティクルを(出|表示)|minecraft:heart_particle {c}
+playsound|効果音|効果音を?(鳴|流)|音を鳴|random.levelup {w}
+stopsound|音を止める|(効果)?音を(止|停止)|{w}
+loot|戦利品を出す|戦利品|ルート(テーブル)?|give {w} loot "chests/simple_dungeon"
+recipe|レシピ解放|レシピ|give {w} *
+help|ヘルプ|ヘルプ|
+locate|構造物・バイオーム検索|探し|どこ|場所を(教|調)|structure {l}
+project|エディタープロジェクト|プロジェクト|export`
+.split('\n').map(l=>{const a=l.split('|');return{id:a[0],label:a[1],re:a.slice(2,-1).join('|'),tpl:a.at(-1)}});
+const LOC=dic('village:村 stronghold:要塞|エンドポータル fortress:ネザー要塞 bastion_remnant:砦の遺跡|砦 mansion:森の洋館|洋館 monument:海底神殿 ancient_city:古代都市 end_city:エンドシティ mineshaft:廃坑 shipwreck:難破船 pillager_outpost:前哨基地 trial_chambers:トライアルチャンバー|試練の間 ruined_portal:荒廃したポータル buried_treasure:宝 temple:寺院|ピラミッド');
+const BIO=dic('plains:平原 desert:砂漠 jungle:ジャングル cherry_grove:桜 mushroom_island:キノコ島 swampland:沼 taiga:タイガ savanna:サバンナ mesa:荒野|メサ deep_dark:ディープダーク');
+function fill(e,s,who){
+  const c=s.match(/(~?-?\d+)[ ,、]+(~?-?\d+)[ ,、]+(~?-?\d+)/),num=s.match(/\d+/),mob=find(MOB,s),item=find(ITEM,s);
+  const name=s.match(/([A-Za-z0-9_]{3,16})\s*(さん|くん)?(を|に|から|へ)/),msg=s.match(/「(.+?)」/);
+  let t=e.tpl;
+  if(e.id==='locate'){const b=find(BIO,s),l=find(LOC,s);t=b?'biome '+b[1]:'structure '+(l?l[1]:'village')}
+  if(e.id==='structure'&&/読み?込|呼び出/.test(s))t='load mybuild ~ ~ ~';
+  if(e.id==='ride'&&/降/.test(s))t='{w} stop_riding';
+  if(e.id==='ride'&&mob)t=t.replace('type=horse','type='+mob[1]);
+  if(e.id==='stop'||!t)return '/'+e.id;
+  const v={w:who,c:c?c.slice(1).join(' '):'~ ~ ~',b:item?item[1]:'stone',e:mob?`@e[type=${mob[1]}]`:'@e[type=zombie]',p:name?name[1]:'<プレイヤー名>',m:msg?msg[1]:'こんにちは',l:''};
+  return `/${e.id} `+t.replace(/\{n:(\d+)\}/g,(_,d)=>num?num[0]:d).replace(/\{([wcbepml])\}/g,(_,k)=>v[k]);
+}
+const whoOf=s=>/全員|みんな|全プレイヤー/.test(s)?'@a':/ランダム/.test(s)?'@r':/近くの(人|プレイヤー)/.test(s)?'@p':'@s';
+function any(raw){
+  const s=raw.normalize('NFKC').trim();
+  if(s.startsWith('/'))return s;
+  const byName=CMD.find(e=>s.toLowerCase()===e.id);
+  const e=byName||CMD.find(e=>e.re&&new RegExp(e.re,'i').test(s));
+  return e?fill(e,s,whoOf(s)):one(s);
+}
+const parse=text=>text.split(/[。\n]|(?:して|てから)、|それから|そのあと/).map(x=>x.trim()).filter(Boolean).map(x=>({src:x,cmd:any(x)}));
+if(typeof document==='undefined'){module.exports=parse;return}
+
+const M={'0.5':['Qwen2.5-0.5B-Instruct','約400MB'],'1.5':['Qwen2.5-1.5B-Instruct','約1GB']};
+let lib,engine,loaded,busy=false;
+const q=s=>document.querySelector(s),st=t=>q('#cgst').textContent=t,think=()=>q('input[name=cgm]:checked').value==='t';
+function ui(){
+  q('#cgai').hidden=!think();
+  q('#cgask').hidden=!think()||loaded===q('#cgmodel').value||busy;
+  q('#cgsize').textContent=M[q('#cgmodel').value][1];
+  q('#cggo').disabled=busy||(think()&&loaded!==q('#cgmodel').value);
+}
+async function load(){
+  const key=q('#cgmodel').value;
+  busy=true;ui();q('#cgbar').hidden=false;
+  try{
+    const ad=await navigator.gpu?.requestAdapter();
+    if(!ad)throw Error('この端末・ブラウザはWebGPUに対応していません。軽量モードを使ってください');
+    st('準備中…');
+    lib??=await import('https://esm.run/@mlc-ai/web-llm@0.2.79');
+    const id=`${M[key][0]}-q4${ad.features.has('shader-f16')?'f16':'f32'}_1-MLC`;
+    if(engine){await engine.unload();engine=null;loaded=null}
+    engine=await lib.CreateMLCEngine(id,{initProgressCallback:p=>{const v=Math.round(p.progress*100);q('#cgbar').value=v;st(`モデルを読み込み中… ${v}%`)}});
+    loaded=key;st('思考モードの準備ができました');
+  }catch(e){engine=null;loaded=null;st('読み込めませんでした: '+e.message)}
+  busy=false;q('#cgbar').hidden=true;ui();
+}
+const SYS='あなたはマインクラフトの要望を短い命令文に言い直す係です。1行に1命令。次の形だけを使う。説明やコマンドは書かない。\n全員に ダイヤの剣を1個与えて\n暗視を60秒 レベル1\n鋭さ5をエンチャント\nゾンビを3体召喚\nゾンビを倒して\n朝にして / 夜にして / 晴れにして / 雨にして\nクリエイティブにして\nキープインベントリをオン\n100 64 200にテレポート\nほかの操作は次の言葉を使う: 村を探して / 画面を揺らして / 「文」と効果音を鳴らして / Steveをキック / 霧を出して / 範囲をコピー';
+const EX=[['真っ暗で何も見えないから、しばらく見えるようにしてほしい','暗視を300秒 レベル1'],['みんなお腹すいてるからステーキをたくさん配って','全員に ステーキを64個与えて'],['死んでも持ち物がなくならないようにして、あと雨がうっとうしい','キープインベントリをオン\n晴れにして']];
+async function rewrite(text){
+  const messages=[{role:'system',content:SYS},...EX.flatMap(([u,a])=>[{role:'user',content:u},{role:'assistant',content:a}]),{role:'user',content:text}];
+  const r=await engine.chat.completions.create({messages,temperature:0,max_tokens:160});
+  return r.choices[0].message.content.trim();
+}
+function show(list,note){
+  const box=q('#cgout');box.textContent='';
+  if(note){const d=document.createElement('div');d.className='sub';d.textContent='AIの解釈: '+note;box.append(d)}
+  for(const {src,cmd} of list){
+    if(!cmd){const d=document.createElement('div');d.className='sub';d.textContent=`「${src}」は変換できませんでした`+(think()?'':'。思考モードも試してください');box.append(d);continue}
+    for(const c of cmd.split('\n')){
+      const row=document.createElement('button');row.type='button';row.className='btn cgcmd';row.textContent=c;row.onclick=()=>copy(c);box.append(row);
+    }
+  }
+}
+async function go(){
+  const text=q('#cgin').value.trim();if(!text||busy)return;
+  if(!think())return show(parse(text));
+  busy=true;ui();st('考え中…');
+  try{const r=await rewrite(text);let l=parse(r);if(!l.some(x=>x.cmd))l=parse(text);show(l,r.replace(/\n/g,' / '));st('内容を確認してから使ってください')}
+  catch(e){st('生成に失敗しました: '+e.message)}
+  busy=false;ui();
+}
+q('#cgcard').addEventListener('change',()=>{st('');ui()});
+q('#cgdl').onclick=load;
+q('#cgno').onclick=()=>{q('input[name=cgm][value=l]').checked=true;ui()};
+q('#cggo').onclick=go;
+const all=document.createElement('details');
+all.innerHTML=`<summary>全コマンド一覧（${CMD.length}件）</summary><input class="search" id="cgq" placeholder="検索（例: 天気、kick）" aria-label="コマンド検索"><div id="cglist"></div>`;
+q('#cgcard').append(all);
+for(const e of CMD){
+  const b=document.createElement('button');b.type='button';b.className='btn cgcmd';b.textContent=`/${e.id}　${e.label}`;
+  b.onclick=()=>{
+    const c=any(e.id)||'/'+e.id;
+    show([{src:e.id,cmd:c}]);st('ひな形です。数値や名前は書き換えてください');
+    const a=document.createElement('a');a.textContent='公式の構文を見る';a.target='_blank';a.rel='noopener';a.className='sub';
+    a.href=`https://learn.microsoft.com/en-us/minecraft/creator/reference/content/commandsreference/examples/commands/${e.id}?view=minecraft-bedrock-stable`;
+    q('#cgout').append(a);q('#cgout').scrollIntoView({block:'center',behavior:'smooth'});
+  };
+  q('#cglist').append(b);
+}
+q('#cgq').oninput=ev=>{const k=ev.target.value.toLowerCase();[...q('#cglist').children].forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(k))};
+ui();
+})();
 </script>
 </body>
 </html>

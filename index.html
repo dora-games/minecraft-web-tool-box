@@ -388,7 +388,7 @@ img{pointer-events:none;-webkit-touch-callout:none;-webkit-user-select:none;user
 #igrid .ib .ic{width:40px;height:40px}
 #igrid .ib.on{background:#dcefe3;border-color:var(--acc);color:var(--acc-d);font-weight:700}
 @media (max-width:340px){#igrid .ib{font-size:9.5px}#igrid .ib .ic{width:34px;height:34px}}
-#cglist{max-height:320px;overflow:auto;margin-top:8px}#cglist .btn{margin-top:4px;font-family:inherit}#cglist .btn[hidden]{display:none}#cgcard>*+*,#cgai>*+*,#cgout>*+*{margin-top:8px}#cgai[hidden],#cgask[hidden],#cgbar[hidden]{display:none}#cgbar{width:100%;accent-color:var(--acc)}#cgin{resize:vertical;display:block}.cgcmd{display:block;width:100%;text-align:left;font-family:monospace;overflow-wrap:anywhere}#cggo:disabled{opacity:.4}
+.cged>*{margin-top:6px}.cged label{display:block}.cgchips{display:flex;flex-wrap:wrap;gap:6px}#cgconsult[hidden]{display:none}#cgconsult:disabled{opacity:.4}#cglist{max-height:320px;overflow:auto;margin-top:8px}#cglist .btn{margin-top:4px;font-family:inherit}#cglist .btn[hidden]{display:none}#cgcard>*+*,#cgai>*+*,#cgout>*+*{margin-top:8px}#cgai[hidden],#cgask[hidden],#cgbar[hidden]{display:none}#cgbar{width:100%;accent-color:var(--acc)}#cgin{resize:vertical;display:block}.cgcmd{display:block;width:100%;text-align:left;font-family:monospace;overflow-wrap:anywhere}#cggo:disabled{opacity:.4}
 </style>
 </head>
 <body>
@@ -403,9 +403,11 @@ img{pointer-events:none;-webkit-touch-callout:none;-webkit-user-select:none;user
     <div class="seg"><label><input type="radio" name="cgm" value="l" checked>軽量モード</label><label><input type="radio" name="cgm" value="t">思考モード<small>ブラウザ内AI</small></label></div>
     <div id="cgai" hidden><select class="search" id="cgmodel" aria-label="AIモデル"><option value="0.5">Qwen2.5 0.5B（軽い）</option><option value="1.5">Qwen2.5 1.5B（精度重視）</option></select>
       <div id="cgask"><div class="sub">AIモデル（<span id="cgsize"></span>）をダウンロードしますか？Wi-Fi推奨です。2回目以降は保存したデータを使います。</div><div class="bar"><button class="btn" id="cgno">やめる</button><button class="btn p" id="cgdl">ダウンロード</button></div></div>
-      <progress id="cgbar" max="100" value="0" hidden></progress></div>
+      <progress id="cgbar" max="100" value="0" hidden></progress>
+      <div class="bar"><button class="btn" id="cgdel">保存したモデルを削除</button></div></div>
+    <input class="search" id="cgme" placeholder="自分のゲーム内の名前（任意・「自分以外」用）" aria-label="ゲーム内の名前">
     <textarea class="search" id="cgin" rows="3" placeholder="例: 全員にダイヤを10個与えて"></textarea>
-    <div class="bar"><button class="btn p" id="cggo">コマンドを作る</button></div>
+    <div class="bar"><button class="btn p" id="cggo">コマンドを作る</button><button class="btn" id="cgconsult" hidden>AIに相談</button></div>
     <div class="sub" id="cgst" role="status"></div><div id="cgout"></div></div>
   <div class="hm" id="hmtools"></div>
   <div class="card"><div class="ct"><span>最近の座標</span><button class="btn" data-go="memo">すべて見る</button></div><div id="hmspots"></div></div>
@@ -1456,7 +1458,8 @@ const MOB=dic('zombie:ゾンビ skeleton:スケルトン creeper:クリーパー
 const EFF=dic('speed:移動速度上昇|移動速度|スピード|足が速く|俊敏 slowness:移動速度低下|鈍化 haste:採掘速度上昇|採掘速度 strength:攻撃力上昇|攻撃力 instant_health:即時回復 jump_boost:跳躍力上昇|跳躍|ジャンプ力 regeneration:再生能力|再生 resistance:耐性 fire_resistance:火炎耐性|耐火 water_breathing:水中呼吸 invisibility:透明化|透明 blindness:盲目 night_vision:暗視 hunger:空腹 weakness:弱体化|衰弱 poison:毒 health_boost:体力増強 absorption:衝撃吸収 saturation:満腹 levitation:浮遊 slow_falling:落下速度低下|ゆっくり落下 darkness:暗闇 nausea:吐き気');
 const ENC=dic('sharpness:ダメージ増加|鋭さ smite:アンデッド特効|聖なる力 efficiency:効率強化|効率 unbreaking:耐久力|耐久 fortune:幸運 silk_touch:シルクタッチ looting:ドロップ増加 mending:修繕 protection:ダメージ軽減|防護 feather_falling:落下耐性 respiration:水中呼吸 aqua_affinity:水中採掘 depth_strider:水中歩行 frost_walker:氷渡り thorns:棘の鎧|棘 knockback:ノックバック fire_aspect:火属性 power:射撃ダメージ増加 punch:パンチ flame:フレイム infinity:無限 quick_charge:高速装填 multishot:拡散 piercing:貫通 loyalty:忠誠 riptide:激流 channeling:召雷 soul_speed:ソウルスピード swift_sneak:スニーク速度上昇');
 const MAXL={sharpness:5,smite:5,efficiency:5,power:5,unbreaking:3,fortune:3,looting:3,protection:4,feather_falling:4,respiration:3,depth_strider:3,thorns:3,quick_charge:3,riptide:3,loyalty:3,soul_speed:3,swift_sneak:3,piercing:4,knockback:2,fire_aspect:2,punch:2,frost_walker:2};
-const find=(d,s)=>d.find(([k])=>s.includes(k));
+const kata=t=>t.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
+const find=(d,s)=>d.find(([k])=>s.includes(k))||d.find(([k])=>/^[ァ-ヶー]{3,}$/.test(k)&&kata(s).includes(k));
 function one(raw){
   let s=raw.normalize('NFKC').trim();
   const who=/全員|みんな|全プレイヤー/.test(s)?'@a':/ランダム/.test(s)?'@r':/(一番)?近くの(人|プレイヤー)/.test(s)?'@p':'@s';
@@ -1499,9 +1502,9 @@ function one(raw){
   if(has(/テレポート|移動|ワープ|飛ばし|(TP|tp)/)&&c)return `/tp ${who} ${c[1]} ${c[2]} ${c[3]}`;
   if(item&&has(/置い|設置/))return `/setblock ${c?c.slice(1).join(' '):'~ ~ ~'} ${item[1]}`;
   if(mob&&has(/召喚|出し|出して|呼|スポーン|湧|落と/)){const k=Math.min(n(/(\d+)\s*(体|匹|頭|羽|人|回|発)/,1),10);return Array(k).fill(`/summon ${mob[1]} ~ ~ ~`).join('\n')}
-  if(item&&has(/与|くれ|ちょうだい|欲し|ほし|渡|配|ギブ|出し|もら|ください|\d+\s*(個|こ|本|枚|スタック)/)){
+  if(item&&has(/与|あげ|くば|くれ|ちょうだい|欲し|ほし|渡|配|ギブ|出し|もら|ください|\d+\s*(個|こ|本|枚|スタック)/)){
     const st=n(/(\d+)\s*スタック/,0);
-    return `/give ${who} ${item[1]} ${Math.min(st?st*64:n(/(\d+)\s*(?:個|こ|本|枚)/,1),32767)}`;
+    return `/give ${who} ${item[1]} ${Math.min(st?st*64:n(/(\d+)\s*(?:個|こ|本|枚)/,n(/(\d+)/,1)),32767)}`;
   }
   return null;
 }
@@ -1612,16 +1615,49 @@ function any(raw){
   const e=byName||CMD.find(e=>e.re&&new RegExp(e.re,'i').test(s));
   return e?fill(e,s,whoOf(s)):one(s);
 }
-const parse=text=>text.split(/[。\n]|(?:して|てから)、|それから|そのあと/).map(x=>x.trim()).filter(Boolean).map(x=>({src:x,cmd:any(x)}));
+const SELF=/(自分|私|わたし|俺|僕)\s*以外(の)?(みんな|全員|人|プレイヤー)?(全員)?/;
+function conv(x,me){
+  const s=x.normalize('NFKC').replace(/["“”]/g,'');
+  if(!s.includes('以外'))return any(x);
+  if(SELF.test(s)){
+    const c=any(s.replace(SELF,'全員'));
+    if(!c||!c.includes('@a'))return null;
+    if(me)return c.replaceAll('@a',`@a[name=!"${me}"]`);
+    return ['/tag @s add cg_self',c.replaceAll('@a','@a[tag=!cg_self]'),'/tag @s remove cg_self'].join('\n');
+  }
+  const m=find(MOB,s);
+  return m&&/倒|殺|キル|消/.test(s)?`/kill @e[type=!${m[1]},type=!player]`:null;
+}
+const parse=(text,me)=>text.split(/[。\n]|(?:して|てから)、|それから|そのあと/).map(x=>x.trim()).filter(Boolean).map(x=>({src:x,cmd:conv(x,me)}));
 if(typeof document==='undefined'){module.exports=parse;return}
 
 const M={'0.5':['Qwen2.5-0.5B-Instruct','約400MB'],'1.5':['Qwen2.5-1.5B-Instruct','約1GB']};
+const me=()=>q('#cgme').value.trim().replace(/["\\]/g,'');
 let lib,engine,loaded,busy=false;
 const q=s=>document.querySelector(s),st=t=>q('#cgst').textContent=t,think=()=>q('input[name=cgm]:checked').value==='t';
+const getLib=async()=>await getLib();
+const ids=k=>['f16','f32'].map(f=>`${M[k][0]}-q4${f}_1-MLC`);
+let armed=0;
+async function remove(){
+  const b=q('#cgdel'),k=q('#cgmodel').value;
+  if(Date.now()-armed>4000){armed=Date.now();b.textContent='もう一度押すと削除します';return}
+  armed=0;busy=true;ui();b.disabled=true;st('削除中…');
+  try{
+    await getLib();
+    if(engine&&loaded===k){await engine.unload();engine=null;loaded=null}
+    let found=false;
+    for(const id of ids(k))if(await lib.hasModelInCache(id)){found=true}
+    for(const id of ids(k))await lib.deleteModelAllInfoInCache(id);
+    st(found?`${M[k][0]} を端末から削除しました`:'このモデルは保存されていませんでした');
+  }catch(e){st('削除できませんでした: '+e.message)}
+  busy=false;b.disabled=false;b.textContent='保存したモデルを削除';ui();
+}
 function ui(){
   q('#cgai').hidden=!think();
   q('#cgask').hidden=!think()||loaded===q('#cgmodel').value||busy;
   q('#cgsize').textContent=M[q('#cgmodel').value][1];
+  q('#cgconsult').hidden=!think();
+  q('#cgconsult').disabled=busy||loaded!==q('#cgmodel').value;
   q('#cggo').disabled=busy||(think()&&loaded!==q('#cgmodel').value);
 }
 async function load(){
@@ -1652,15 +1688,63 @@ function show(list,note){
   for(const {src,cmd} of list){
     if(!cmd){const d=document.createElement('div');d.className='sub';d.textContent=`「${src}」は変換できませんでした`+(think()?'':'。思考モードも試してください');box.append(d);continue}
     for(const c of cmd.split('\n')){
-      const row=document.createElement('button');row.type='button';row.className='btn cgcmd';row.textContent=c;row.onclick=()=>copy(c);box.append(row);
+      const row=document.createElement('button');row.type='button';row.className='btn cgcmd';row.textContent=c;row.onclick=()=>copy(c);
+      const ed=document.createElement('button');ed.type='button';ed.className='btn';ed.textContent='✎ 組み立てる';ed.onclick=()=>{ed.hidden=true;editor(c,ed)};
+      box.append(row,ed);
     }
   }
 }
+const el=(tag,props,...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const WHO=[['@s','自分'],['@a','全員'],['@p','一番近い人'],['@r','ランダムな人'],['@e','すべてのエンティティ']];
+const COND=[['半径10以内','r=10'],['10より遠い','rm=10'],['1体だけ','c=1'],['サバイバルのみ','m=survival'],['タグ付き','tag=vip'],['プレイヤー以外','type=!player']];
+function editor(cmd,after){
+  const tk=cmd.match(/(?:\[[^\]]*\]|"[^"]*"|\{.*\}|[^\s\["{])+/g),head=tk[0].slice(1);
+  const out=el('button',{type:'button',className:'btn p cgcmd'}),wrap=el('div',{className:'cged'});
+  const up=()=>out.textContent=tk.join(' ');
+  out.onclick=()=>copy(out.textContent);
+  tk.forEach((t,i)=>{
+    if(!i)return;
+    const sel=t.match(/^@([sapre])(?:\[(.*)\])?$/);
+    if(sel){
+      const who=el('select',{className:'search'},...WHO.map(([v,n])=>new Option(`${n}（${v}）`,v)));who.value='@'+sel[1];
+      const cond=el('input',{className:'search',value:sel[2]||'',placeholder:'条件（下のボタンで追加）'});
+      const set=()=>{tk[i]=who.value+(cond.value?`[${cond.value}]`:'');up()};
+      who.onchange=cond.oninput=set;
+      const chips=el('div',{className:'cgchips'},...COND.map(([n,v])=>el('button',{type:'button',className:'btn',textContent:n,onclick:()=>{
+        cond.value=[...cond.value.split(',').filter(x=>x&&x.split('=')[0]!==v.split('=')[0]),v].join(',');set()}})));
+      wrap.append(el('label',{className:'sub',textContent:'対象'}),who,cond,chips);return;
+    }
+    const d=[ITEM,MOB,EFF,ENC].find((x,n)=>x.some(p=>p[1]===t)&&!(n===1&&head==='give')&&!(n===0&&head==='summon'));
+    const inp=el('input',{className:'search',value:t});
+    inp.oninput=()=>{const hit=d?.find(p=>p[0]===inp.value);tk[i]=hit?hit[1]:inp.value;up()};
+    wrap.append(el('label',{className:'sub',textContent:d?'種類（日本語でも入力できます）':/^~?-?\d*$/.test(t)?'数値・座標':'値'}),inp);
+    if(d){const list=el('datalist',{id:`cgdl${i}-${Date.now()}`},...d.map(p=>new Option(p[1]+' / '+p[0],p[0])));inp.setAttribute('list',list.id);inp.onfocus=()=>inp.select();wrap.append(list)}
+  });
+  if(tk.length<2)wrap.append(el('div',{className:'sub',textContent:'このコマンドに変更できる引数はありません'}));
+  up();wrap.append(out);after.after(wrap);
+}
+async function consult(){
+  const text=q('#cgin').value.trim();if(!text||busy)return;
+  busy=true;ui();st('使うコマンドを考え中…');
+  try{
+    const sys='マインクラフト統合版の相談役です。要望を実現するのに使うコマンド名を、次の一覧から最大3つ、重要な順にカンマ区切りで答える。名前以外は書かない。\n'+CMD.map(e=>`${e.id}=${e.label}`).join(',');
+    const r=await engine.chat.completions.create({messages:[{role:'system',content:sys},{role:'user',content:'拠点のまわりにモンスターが来ないようにしたい'},{role:'assistant',content:'fill,gamerule,difficulty'},{role:'user',content:text}],temperature:0,max_tokens:40});
+    const words=r.choices[0].message.content.toLowerCase().match(/[a-z]+/g)||[];
+    const picks=[...new Set(words)].map(w=>CMD.find(e=>e.id===w)).filter(Boolean).slice(0,3);
+    const box=q('#cgout');box.textContent='';
+    for(const e of picks){
+      box.append(el('button',{type:'button',className:'btn cgcmd',textContent:`/${e.id}　${e.label}`,onclick:()=>show([{src:e.id,cmd:any(e.id)||'/'+e.id}])}));
+    }
+    st(picks.length?'候補を選ぶと組み立てられます（AIの提案は外れることもあります）':'候補が見つかりませんでした。言い方を変えてください');
+  }catch(e){st('相談に失敗しました: '+e.message)}
+  busy=false;ui();
+}
 async function go(){
   const text=q('#cgin').value.trim();if(!text||busy)return;
-  if(!think())return show(parse(text));
+  if(!think())return show(parse(text,me()));
   busy=true;ui();st('考え中…');
-  try{const r=await rewrite(text);let l=parse(r);if(!l.some(x=>x.cmd))l=parse(text);show(l,r.replace(/\n/g,' / '));st('内容を確認してから使ってください')}
+  try{if(text.includes('以外'))show(parse(text,me()));
+    else{const r=await rewrite(text);let l=parse(r,me());const lost=(text.match(/\d+/g)||[]).some(d=>!r.includes(d));if(lost||!l.some(x=>x.cmd)){const o=parse(text,me());if(o.some(x=>x.cmd))l=o}show(l,r.replace(/\n/g,' / '))};st('内容を確認してから使ってください')}
   catch(e){st('生成に失敗しました: '+e.message)}
   busy=false;ui();
 }
@@ -1668,6 +1752,10 @@ q('#cgcard').addEventListener('change',()=>{st('');ui()});
 q('#cgdl').onclick=load;
 q('#cgno').onclick=()=>{q('input[name=cgm][value=l]').checked=true;ui()};
 q('#cggo').onclick=go;
+q('#cgconsult').onclick=consult;
+q('#cgdel').onclick=remove;
+q('#cgme').value=store.get('cgme','');
+q('#cgme').oninput=()=>store.set('cgme',me());
 const all=document.createElement('details');
 all.innerHTML=`<summary>全コマンド一覧（${CMD.length}件）</summary><input class="search" id="cgq" placeholder="検索（例: 天気、kick）" aria-label="コマンド検索"><div id="cglist"></div>`;
 q('#cgcard').append(all);

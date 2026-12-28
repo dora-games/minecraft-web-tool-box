@@ -620,8 +620,8 @@ img{pointer-events:none;-webkit-touch-callout:none;-webkit-user-select:none;user
     <div class="bar"><button type="button" class="btn p" id="cadd">素材リストに追加</button></div></div>
   <p class="note">マスをタップすると置いた印が付きます。薄い色は1つ下の段です。赤い線が中心です。</p>
 </section>
-<section class="tab wrap" id="tab-fuel"><div class="card"><div class="f"><label for="fuelN">焼くアイテムの数</label><input id="fuelN" type="number" inputmode="numeric" value="64" min=0></div></div><div class="card"><div id="fout" class="tout" aria-live="polite"></div></div></section>
-<section class="tab wrap" id="tab-xp"><div class="card"><div class="two"><div class="f"><label for="xa">今のレベル</label><input id="xa" type="number" inputmode="numeric" value="0" min=0></div><div class="f"><label for="xb">目標レベル</label><input id="xb" type="number" inputmode="numeric" value="30" min=0></div></div></div><div class="card"><div id="xout" class="tout" aria-live="polite"></div></div></section>
+<section class="tab wrap" id="tab-fuel"><div class="card"><div class="f"><label for="fuelN">焼くアイテムの数</label><input id="fuelN" type="number" inputmode="numeric" value="64" min=0></div><div class="f"><label for="fuelK">かまどを並べる数</label><input id="fuelK" type="number" inputmode="numeric" value="1" min="1" max="64"></div><div class="two" style="margin:0"><button type="button" class="btn" id="ftm">焼き上がりタイマー</button><button type="button" class="btn" id="ftm2">溶鉱炉・燻製器で開始</button></div></div><div class="card"><div id="fout" class="tout" aria-live="polite"></div></div></section>
+<section class="tab wrap" id="tab-xp"><div class="card"><div class="two"><div class="f"><label for="xa">今のレベル</label><input id="xa" type="number" inputmode="numeric" value="0" min=0></div><div class="f"><label for="xb">目標レベル</label><input id="xb" type="number" inputmode="numeric" value="30" min=0></div></div></div><div class="card"><div class="ct">レベル<span class="sub" id="xlv"></span></div><div class="pbar"><i id="xbar"></i></div><p class="sub" id="xpc" style="margin:8px 0 0"></p></div><div class="card"><div id="xout" class="tout" aria-live="polite"></div></div></section>
 <section class="tab wrap" id="tab-slime"><div class="card"><p class="sub">統合版専用です。どのワールドでも同じ場所になります。</p><div class="two"><div class="f"><label for="sx">X座標</label><input id="sx" type="number" inputmode="numeric" value="0" ></div><div class="f"><label for="sz">Z座標</label><input id="sz" type="number" inputmode="numeric" value="0" ></div></div></div><div class="card"><div id="sout" class="tout" aria-live="polite"></div></div></section>
 <section class="tab wrap" id="tab-sh">
   <p class="note" style="margin-top:0">F3は不要です。ワールド設定の「座標を表示」をオンにして、エンダーアイを投げた場所と、飛んだ方向へまっすぐ歩いた先の座標を入力します。100ブロックほど歩くと精度が上がります。</p>
@@ -722,6 +722,7 @@ img{pointer-events:none;-webkit-touch-callout:none;-webkit-user-select:none;user
   <p class="note">/fill は今いる場所から東（+X）・上・南（+Z）へ置きます。「中は空洞」は内側を空気にします。/fill には窓・扉・屋根は含まれません。</p>
 </section>
 <section class="tab wrap" id="tab-day">
+  <div class="card" style="padding:0;overflow:hidden"><svg id="dysky" viewBox="0 0 320 150" style="display:block;width:100%" role="img" aria-label="ゲーム内の空"><rect id="dybg" width="320" height="150" fill="#8cc4f0"/><g id="dystars" opacity="0"><rect x="30" y="24" width="3" height="3" fill="#fff"/><rect x="72" y="52" width="3" height="3" fill="#fff"/><rect x="104" y="18" width="3" height="3" fill="#fff"/><rect x="150" y="40" width="3" height="3" fill="#fff"/><rect x="196" y="16" width="3" height="3" fill="#fff"/><rect x="232" y="56" width="3" height="3" fill="#fff"/><rect x="272" y="28" width="3" height="3" fill="#fff"/><rect x="294" y="70" width="3" height="3" fill="#fff"/><rect x="52" y="84" width="3" height="3" fill="#fff"/><rect x="178" y="74" width="3" height="3" fill="#fff"/></g><path d="M30 130A130 108 0 0 1 290 130" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 6"/><g id="dyorb" style="transform:translate(160px,22px)"><rect id="dyo" x="-13" y="-13" width="26" height="26" fill="#ffe45c"/><rect id="dyo2" x="-7" y="-7" width="14" height="14" fill="#fff6b0"/></g><path d="M0 130h48v-8h40v8h72v-6h56v6h40v-10h40v10h24v20H0z" fill="#4f8f45"/><path d="M0 140h320v10H0z" fill="#6b4a32"/></svg></div>
   <div class="card res"><div class="ct" id="dyn">時刻を合わせてください</div><div class="big" id="dyc">--:--</div><p class="sub" id="dys"></p></div>
   <div class="card"><div class="ct">時刻を合わせる</div><div id="dyb" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" class="btn" data-t="0">今が朝</button><button type="button" class="btn" data-t="6000">今が昼</button><button type="button" class="btn" data-t="12000">今が夕方</button><button type="button" class="btn" data-t="18000">今が真夜中</button></div>
     <div class="f" style="margin-top:12px"><label for="dyt">正確に合わせる（/time query daytime の値）</label><input id="dyt" type="number" min="0" max="23999" inputmode="numeric" enterkeyhint="done"></div></div>
@@ -2005,11 +2006,13 @@ sync();
 (()=>{const $=q=>document.querySelector(q),V=(id,a,b)=>Math.min(b,Math.max(a,Math.floor(+$(id).value||0)));
 const row=(k,v)=>`<div class="trow"><span>${k}</span><b>${v}</b></div>`,N=n=>n.toLocaleString('ja-JP');
 const stk=n=>n<64?`${n}個`:`${n}個（${Math.floor(n/64)}スタック${n%64?'+'+n%64:''}）`;
-function fuel(){const n=V('#fuelN',0,1e7),s=n*10,t=x=>x<60?x+'秒':Math.floor(x/60)+'分'+(x%60?x%60+'秒':'');
+function fuel(){const n=V('#fuelN',0,1e7),s=Math.ceil(n/V('#fuelK',1,64))*10,t=x=>x<60?x+'秒':Math.floor(x/60)+'分'+(x%60?x%60+'秒':'');
   $('#fout').innerHTML=row('かまど',t(s))+row('溶鉱炉・燻製器',t(s/2))+'<hr>'+[['<svg width="18" height="18" style="vertical-align:-4px;margin-right:6px"><use href="#coal"/></svg>石炭・木炭',8],['石炭ブロック',80],['溶岩バケツ',100],['ブレイズロッド',12],['乾燥した昆布ブロック',20],['原木・板材',1.5],['棒',.5],['竹',.25]].map(([k,v])=>row(k,stk(Math.ceil(n/v)))).join('')}
 const tot=L=>L<=16?L*L+6*L:L<=31?2.5*L*L-40.5*L+360:4.5*L*L-162.5*L+2220;
 function xp(){const a=V('#xa',0,21863),b=V('#xb',0,21863),n=Math.max(0,tot(b)-tot(a));
-  $('#xout').innerHTML=row('必要な経験値',N(n))+row('エンチャントの瓶（平均7）',N(Math.ceil(n/7))+'本')+row('石炭を掘る場合（平均1）',N(n)+'個')}
+  const have=tot(a),goal=tot(b),pc=goal?Math.min(100,Math.floor(have/goal*100)):100;
+  $('#xlv').textContent=`Lv ${a} → Lv ${b}`;$('#xbar').style.width=pc+'%';$('#xpc').textContent=`経験値で見ると ${pc}% まで到達しています`;
+  $('#xout').innerHTML=row('敵モブを倒す場合（1体5）',N(Math.ceil(n/5))+'体')+row('必要な経験値',N(n))+row('エンチャントの瓶（平均7）',N(Math.ceil(n/7))+'本')+row('石炭を掘る場合（平均1）',N(n)+'個')}
 /* 統合版: チャンク座標を種にした MT19937 の最初の値が10の倍数ならスライムチャンク */
 function isSlime(x,z){const m=new Uint32Array(398);m[0]=(Math.imul(x,0x1f1f1f1f)^z)>>>0;
   for(let i=1;i<398;i++)m[i]=(Math.imul(1812433253,m[i-1]^(m[i-1]>>>30))+i)>>>0;
@@ -2018,7 +2021,17 @@ function isSlime(x,z){const m=new Uint32Array(398);m[0]=(Math.imul(x,0x1f1f1f1f)
 function slime(){const cx=V('#sx',-3e7,3e7)>>4,cz=V('#sz',-3e7,3e7)>>4;let g='';
   for(let z=-4;z<=4;z++)for(let x=-4;x<=4;x++)g+=`<i class="${isSlime(cx+x,cz+z)?'y':''} ${x||z?'':'me'}"></i>`;
   $('#sout').innerHTML=row('今いるチャンク',isSlime(cx,cz)?'スライムチャンク！':'ちがいます')+`<div class="sgrid">${g}</div><p class="sub">緑がスライムチャンク、枠が現在地。上が北（−Z）です。</p>`}
-[[fuel,'#fuelN'],[xp,'#xa','#xb'],[slime,'#sx','#sz']].forEach(([fn,...ids])=>{ids.forEach(i=>$(i).addEventListener('input',fn));fn()});
+/* 押した時点の個数と台数で数え始める */
+let fT=0,fB=null;const fName={ftm:'焼き上がりタイマー',ftm2:'溶鉱炉・燻製器で開始'};
+const fStop=()=>{clearInterval(fT);fT=0;if(fB)fB.textContent=fName[fB.id];fB=null};
+for(const id in fName)$('#'+id).onclick=e=>{
+  const b=e.target,same=fB===b;fStop();if(same)return;
+  const sec=Math.ceil(V('#fuelN',0,1e7)/V('#fuelK',1,64))*(id==='ftm'?10:5);if(!sec)return;
+  const end=Date.now()+sec*1000;fB=b;
+  const tick=()=>{const r=Math.ceil((end-Date.now())/1000);if(r>0)b.textContent=`残り ${Math.floor(r/60)}:${String(r%60).padStart(2,'0')}（中止）`;else{fStop();navigator.vibrate?.([200,100,200]);toast('焼き上がりました')}};
+  fT=setInterval(tick,250);tick();
+};
+[[fuel,'#fuelN','#fuelK'],[xp,'#xa','#xb'],[slime,'#sx','#sz']].forEach(([fn,...ids])=>{ids.forEach(i=>$(i).addEventListener('input',fn));fn()});
 })();
 </script>
 <style>.tout .trow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.tout .trow:last-child{border:0}.tout b{text-align:right}.tout hr{border:0;margin:6px}
@@ -2690,9 +2703,18 @@ const E=[[0,'朝'],[2000,'村人が仕事を始める'],[9000,'村人が集ま�
 let base=store.get('tb_day',null),last=null;
 const mmss=t=>{const s=Math.ceil(t/20);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function set(t){base={t,at:Date.now()};store.set('tb_day',base);last=null;tick()}
+/* 空の色と太陽・月の位置。0=日の出、6000=正午、12000=日没 */
+function sky(now){
+  const day=now<12000,k=(now%12000)/12000,a=Math.PI*(1-k);
+  $('#dyorb').style.transform=`translate(${160+130*Math.cos(a)}px,${130-108*Math.sin(a)}px)`;
+  const col=now<1000||now>=23000?'#f2a36b':now<11000?'#8cc4f0':now<13000?'#e8845c':'#141c3a';
+  $('#dybg').style.fill=col;$('#dystars').style.opacity=now>=13000&&now<23000?1:0;
+  $('#dyo').style.fill=day?'#ffe45c':'#cfd8e6';$('#dyo2').style.fill=day?'#fff6b0':'#f2f6ff';
+}
 function tick(){
   if(!base)return;
   const now=(base.t+Math.floor((Date.now()-base.at)/50))%24000,left=t=>(t-now+24000)%24000||24000;
+  sky(now);
   const night=now>=12542&&now<23460,goal=night?['朝まで',23460]:['寝られるまで',12542];
   $('#dyn').textContent=goal[0];$('#dyc').textContent=mmss(left(goal[1]));
   $('#dys').textContent=`今はおよそ ${String((Math.floor(now/1000)+6)%24).padStart(2,'0')}時（${now} tick）`;
@@ -3025,6 +3047,8 @@ $('#tp1').closest('details').addEventListener('toggle',fill);fill();
 })();
 </script>
 <style id="unify">
+#dyl:empty{display:none}
+#dybg,#dyo,#dyo2{transition:fill 1.2s}#dystars{transition:opacity 1.2s}#dyorb{transition:transform .8s var(--ease)}
 /* 追加した部品の見た目をそろえる */
 input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:32px;background:none;margin:0}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:var(--line)}
@@ -3159,6 +3183,53 @@ const run=t=>{const v=t.trim().toLowerCase();if(v==='creeper'||v==='クリーパ
 document.querySelector('#hq')?.addEventListener('change',e=>{if(run(e.target.value))e.target.value='',e.target.dispatchEvent(new Event('input'))});
 document.querySelector('#hq')?.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&run(e.target.value)){e.preventDefault();e.stopImmediatePropagation();e.target.value='';e.target.blur()}},true);
 addEventListener('load',()=>setTimeout(()=>{for(const part of location.search.slice(1).split(/[&,]|%2C/i)){try{if(run(decodeURIComponent(part.replace(/^[^=]*=/,''))))break}catch{}}},400));
+})();
+</script>
+<style>
+html.m-rainbow .tab.on{animation:mhue 4s linear infinite}
+@keyframes mhue{to{filter:hue-rotate(360deg)}}
+html.m-flip main,html.m-flip .tab.on{rotate:180deg}
+html.m-pixel body,html.m-pixel body *{font-family:"DotGothic16",ui-monospace,monospace!important;border-radius:0!important}
+html.m-float .tab.on>*{animation:mfloat 2.4s ease-in-out infinite alternate}
+html.m-float .tab.on>*:nth-child(even){animation-delay:-1.2s}
+@keyframes mfloat{to{translate:0 -8px;rotate:.8deg}}
+html.bugged .tab.on>*{animation:mbug .9s steps(2) infinite}
+html.bugged .tab.on>*:nth-child(3n){animation-delay:-.3s}
+html.bugged .tab.on>*:nth-child(3n+1){animation-delay:-.6s}
+@keyframes mbug{20%{translate:-9px 0;filter:hue-rotate(90deg)}45%{translate:7px 2px;clip-path:inset(20% 0 35% 0)}70%{translate:-3px -2px;filter:invert(.85)}}
+#modmenu{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:998;width:200px;padding:12px;background:var(--card);border:2px solid var(--acc);border-radius:14px;box-shadow:var(--sh)}
+#modmenu .btn{width:100%;margin-top:6px}
+#bugfix{position:fixed;left:50%;translate:-50% 0;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:998}
+@media (prefers-reduced-motion:reduce){html[class] .tab.on,html[class] .tab.on>*{animation:none}}
+</style>
+<script>
+/* URLコマンド: ?=mod / ?=bug / ?=offline / ?=online */
+(()=>{
+const root=document.documentElement;
+function mod(){
+  if(document.getElementById('modmenu'))return;
+  const m=document.createElement('div');m.id='modmenu';
+  m.innerHTML='<b>MODメニュー</b>'+[['rainbow','レインボー'],['flip','さかさま'],['pixel','ドット風'],['float','ふわふわ']].map(([k,n])=>`<button type="button" class="btn" data-m="${k}" aria-pressed="false">${n}: OFF</button>`).join('')+'<button type="button" class="btn d" data-m="">全部OFFで閉じる</button>';
+  document.body.append(m);
+  m.onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const k=b.dataset.m;
+    if(!k){root.classList.remove('m-rainbow','m-flip','m-pixel','m-float');m.remove();return}
+    const on=root.classList.toggle('m-'+k);b.setAttribute('aria-pressed',on);b.classList.toggle('p',on);b.textContent=b.textContent.replace(/O(N|FF)$/,on?'ON':'OFF')};
+}
+function bug(){
+  if(root.classList.contains('bugged'))return;
+  root.classList.add('bugged');
+  const b=document.createElement('button');b.type='button';b.id='bugfix';b.className='btn p';b.textContent='バグを直す';
+  b.onclick=()=>{root.classList.remove('bugged');b.remove();toast('直りました')};document.body.append(b);
+}
+async function offline(on){
+  if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return toast('公開したURL（https）で開くと使えます');
+  try{
+    if(on){await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;toast('圏外でも開けるようになりました')}
+    else{const r=await navigator.serviceWorker.getRegistration();await r?.unregister();await caches.delete('mwt-offline');toast('オフライン保存を解除しました')}
+  }catch{toast('保存できませんでした。sw.js をアップロードしたか確認してください')}
+}
+const CMD={mod,bug,offline:()=>offline(true),online:()=>offline(false)};
+addEventListener('load',()=>setTimeout(()=>{for(const part of location.search.slice(1).split(/[&,]|%2C/i)){const v=part.replace(/^[^=]*=/,'').toLowerCase();if(Object.hasOwn(CMD,v))CMD[v]()}},500));
 })();
 </script>
 </body>
